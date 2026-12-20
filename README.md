@@ -110,7 +110,7 @@ entirely. Measured on 2026-12-20.
 
 | Crate | Version | Valid: correct file name | Invalid: rejected |
 |---|---|---:|---:|
-| http-content-disposition | 0.2.1 | 60/60 | 27/27 |
+| http-content-disposition | 0.2.2 | 60/60 | 27/27 |
 | content_disposition | 0.4.0 | 48/60 | 7/27 |
 
 Among the valid headers that `content_disposition` 0.4.0 gets wrong:

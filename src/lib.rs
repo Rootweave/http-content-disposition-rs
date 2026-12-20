@@ -59,7 +59,8 @@
 //! | Invalid bytes in `filename*` | `attachment; filename*=UTF-8''%FF.txt` | `\u{FFFD}.txt` |
 //! | UTF-8 sent raw | `attachment; filename="Ã¤.txt"` (UTF-8 bytes read as ISO-8859-1) | `ä.txt` |
 //!
-//! Parameters whose value contains control characters are skipped. The
+//! Parameters whose value contains C0 control characters (other than tab) or
+//! DEL are skipped. The
 //! disposition type must still be a token.
 //!
 //! # Charsets

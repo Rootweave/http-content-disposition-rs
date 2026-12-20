@@ -96,7 +96,10 @@ const NO_PATH_SCHEMES: &[&str] = &["data", "blob", "javascript", "about", "mailt
 ///    `mode`);
 /// 2. the last segment of the URL path, percent-decoded as UTF-8 (`/` and
 ///    `\` inside it become `_`); the query and fragment are ignored, and so
-///    are `data:`, `blob:` and similar URLs;
+///    are `data:`, `blob:` and similar URLs. As in browsers (WHATWG URL
+///    Standard), `\` counts as `/` in http(s), ws(s), ftp and file URLs and
+///    in relative references, any slashes after `https:` precede the host,
+///    and tabs and newlines are removed;
 /// 3. `default`.
 ///
 /// The first candidate that [`safe_filename`] leaves non-empty wins and is
@@ -139,31 +142,55 @@ pub fn download_filename(
     add_extension(name, content_type)
 }
 
-/// The last path segment of a URL or relative reference.
+/// WHATWG URL "special" schemes other than file: '\\' counts as '/', and any
+/// run of slashes after "scheme:" is followed by the host.
+const SPECIAL_SCHEMES: &[&str] = &["http", "https", "ftp", "ws", "wss"];
+
+/// The last path segment of a URL or relative reference, following the
+/// WHATWG URL Standard where it matters for that segment.
 fn name_from_url(url: &str) -> Option<String> {
-    let url = url.trim_matches(|char: char| char <= ' ');
-    let url = url.split(['#', '?']).next().unwrap_or(url);
-    let rest = match scheme_end(url) {
+    let url: String = url
+        .trim_matches(|char: char| char <= ' ')
+        .chars()
+        .filter(|c| !matches!(c, '\t' | '\n' | '\r'))
+        .collect();
+    let url = url.split(['?', '#']).next().unwrap_or("");
+    let path = match scheme_end(url) {
+        None => {
+            // A relative reference; browsers resolve it against an http(s) page.
+            after_authority(&url.replace('\\', "/")).to_owned()
+        }
         Some(colon) => {
             let scheme = url[..colon].to_ascii_lowercase();
+            let rest = &url[colon + 1..];
             if NO_PATH_SCHEMES.contains(&scheme.as_str()) {
                 return None;
             }
-            &url[colon + 1..]
+            if SPECIAL_SCHEMES.contains(&scheme.as_str()) {
+                let rest = rest.replace('\\', "/");
+                let rest = rest.trim_start_matches('/');
+                rest.find('/').map_or(String::new(), |slash| rest[slash..].to_owned())
+            } else if scheme == "file" {
+                after_authority(&rest.replace('\\', "/")).to_owned()
+            } else {
+                after_authority(rest).to_owned()
+            }
         }
-        None => url,
     };
-    // "//authority/path", with or without a scheme: the path starts at the next '/'.
-    let path = match rest.strip_prefix("//") {
-        Some(after) => after.find('/').map_or("", |slash| &after[slash..]),
-        None => rest,
-    };
-    let segment = path.rsplit('/').next().unwrap_or(path);
+    let segment = path.rsplit('/').next().unwrap_or("");
     if segment.is_empty() {
         return None;
     }
     let decoded = String::from_utf8_lossy(&percent_decode(segment)).replace(['/', '\\'], "_");
     safe_filename(&decoded)
+}
+
+/// Drops a leading "//authority" from a reference.
+fn after_authority(reference: &str) -> &str {
+    match reference.strip_prefix("//") {
+        Some(after) => after.find('/').map_or("", |slash| &after[slash..]),
+        None => reference,
+    }
 }
 
 /// The position of the ':' ending a URL scheme, if the URL has one.

@@ -3,6 +3,16 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.2.2 - 2026-12-20
+
+- `download_filename()` now reads URLs the way browsers do (WHATWG URL
+  Standard) where it matters for the file name: `\` counts as `/` in http(s),
+  ws(s), ftp and file URLs and in relative references, slashes after
+  `https:` precede the host, and tabs and newlines are removed. Before,
+  `https:\\evil.com\x.pdf` gave `__evil.com_x.pdf` instead of `x.pdf`.
+- Documented precisely which control characters make lenient parsing skip
+  a parameter (C0 other than tab, and DEL).
+
 ## 0.2.1 - 2026-12-20
 
 Fixes from an independent review:

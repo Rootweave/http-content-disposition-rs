@@ -4,9 +4,8 @@ Usage, from the repository root:
     cargo build --release --example download
     uv run --no-project --with http-content-disposition==0.2.0 python -I scripts/differential_download.py 20000
 
-Known difference: Python's urlsplit() rejects some malformed URLs (such as
-an unclosed IPv6 bracket) and removes tabs and newlines; inputs with those
-are not generated.
+Both implement the same URL rules (WHATWG where it matters for the last path
+segment), so no differences are expected.
 """
 
 import random
@@ -18,7 +17,8 @@ from http_content_disposition import download_filename
 ATOMS = [
     "https://", "http://", "data:", "blob:", "urn:", "example.com", "/", "//", "?", "#", "%", "%2F", "%5C", "%20",
     "%C3%A4", "%FF", "%2E", ".", "..", "a", "B", "1", "-", "_", ".pdf", ".tar.gz", "CON", ":", "@", "~", " ",
-    "ä", "€", "=", "&", ";", "x" * 40,
+    "ä", "€", "=", "&", ";", "x" * 40, "\\", "\t", "\n", "file:", "https:", "HTTP:", "ws:",
+    "x-y:", "[", "]", "\x00", "\x1f",
 ]
 TYPES = ["", "application/pdf", "TEXT/PLAIN; charset=utf-8", "application/octet-stream", "image/png", "x/y"]
 

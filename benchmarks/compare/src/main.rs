@@ -19,7 +19,7 @@ fn main() {
     let data: serde_json::Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
     let cases = data.as_array().unwrap();
     let parsers: [(&str, &str, Parser); 2] = [
-        ("http-content-disposition", "0.2.1", ours),
+        ("http-content-disposition", "0.2.2", ours),
         ("content_disposition", "0.4.0", content_disposition_crate),
     ];
     let verbose = std::env::args().any(|arg| arg == "-v");
