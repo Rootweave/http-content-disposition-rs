@@ -1,0 +1,644 @@
+[
+ {
+  "id": "inlonly",
+  "header": "inline",
+  "note": "This should be equivalent to not including the header at all.",
+  "valid": true,
+  "type": "inline",
+  "filename": null
+ },
+ {
+  "id": "inlonlyquoted",
+  "header": "\"inline\"",
+  "note": "This is invalid syntax, thus the header should be ignored.",
+  "valid": false
+ },
+ {
+  "id": "inlwithasciifilename",
+  "header": "inline; filename=\"foo.html\"",
+  "note": "Some UAs use this filename in a subsequent \"save\" operation.",
+  "valid": true,
+  "type": "inline",
+  "filename": "foo.html"
+ },
+ {
+  "id": "inlwithfnattach",
+  "header": "inline; filename=\"Not an attachment!\"",
+  "note": "",
+  "valid": true,
+  "type": "inline",
+  "filename": "Not an attachment!"
+ },
+ {
+  "id": "inlwithasciifilenamepdf",
+  "header": "inline; filename=\"foo.pdf\"",
+  "note": "Some UAs use this filename in a subsequent \"save\" operation. This variation of the test checks whether whatever handles PDF display receives the filename information, and acts upon it (this was tested with the latest Acrobat Reader plugin, or, in the case of Chrome, using the builtin PDF handler).",
+  "valid": true,
+  "type": "inline",
+  "filename": "foo.pdf"
+ },
+ {
+  "id": "attonly",
+  "header": "attachment",
+  "note": "UA should offer to download the resource.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attonlyquoted",
+  "header": "\"attachment\"",
+  "note": "This is invalid syntax, thus the header should be ignored.",
+  "valid": false
+ },
+ {
+  "id": "attonly403",
+  "header": "attachment",
+  "note": "UA should report the server status.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attonlyucase",
+  "header": "ATTACHMENT",
+  "note": "UA should offer to download the resource.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithasciifilename",
+  "header": "attachment; filename=\"foo.html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwithasciifilename25",
+  "header": "attachment; filename=\"0000000000111111111122222\"",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "0000000000111111111122222"
+ },
+ {
+  "id": "attwithasciifilename35",
+  "header": "attachment; filename=\"00000000001111111111222222222233333\"",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "00000000001111111111222222222233333"
+ },
+ {
+  "id": "attwithasciifnescapedchar",
+  "header": "attachment; filename=\"f\\oo.html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwithasciifnescapedquote",
+  "header": "attachment; filename=\"\\\"quoting\\\" tested.html\"",
+  "note": "UA should offer to download the resource as something like '\"quoting\" tested.html' (stripping the quotes may be ok for security reasons, but getting confused by them is not).",
+  "valid": true,
+  "type": "attachment",
+  "filename": "\"quoting\" tested.html"
+ },
+ {
+  "id": "attwithquotedsemicolon",
+  "header": "attachment; filename=\"Here's a semicolon;.html\"",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "Here's a semicolon;.html"
+ },
+ {
+  "id": "attwithfilenameandextparam",
+  "header": "attachment; foo=\"bar\"; filename=\"foo.html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwithfilenameandextparamescaped",
+  "header": "attachment; foo=\"\\\"\\\\\";filename=\"foo.html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwithasciifilenameucase",
+  "header": "attachment; FILENAME=\"foo.html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwithasciifilenamenq",
+  "header": "attachment; filename=foo.html",
+  "note": "Note that was invalid according to Section 19.5.1 of RFC 2616.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwithtokfncommanq",
+  "header": "attachment; filename=foo,bar.html",
+  "note": "",
+  "valid": false
+ },
+ {
+  "id": "attwithasciifilenamenqs",
+  "header": "attachment; filename=foo.html ;",
+  "note": "The trailing semicolon makes the header field value syntactically incorrect, as no other parameter follows. Thus the header field should be ignored.",
+  "valid": false
+ },
+ {
+  "id": "attemptyparam",
+  "header": "attachment; ;filename=foo",
+  "note": "The empty parameter makes the header field value syntactically incorrect, as no other parameter follows. Thus the header field should be ignored.",
+  "valid": false
+ },
+ {
+  "id": "attwithasciifilenamenqws",
+  "header": "attachment; filename=foo bar.html",
+  "note": "This is invalid. \"token\" does not allow whitespace.",
+  "valid": false
+ },
+ {
+  "id": "attwithfntokensq",
+  "header": "attachment; filename='foo.bar'",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "'foo.bar'"
+ },
+ {
+  "id": "attwithisofnplain",
+  "header": "attachment; filename=\"foo-\u00e4.html\"",
+  "note": "UA should offer to download the resource as \"foo-\u00e4.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attwithutf8fnplain",
+  "header": "attachment; filename=\"foo-\u00c3\u00a4.html\"",
+  "note": "UA should offer to download the resource as \"foo-\u00c3\u00a4.html\". Displaying \"foo-\u00e4.html\" instead indicates that the UA tried to be smart by detecting something that happens to look like UTF-8.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00c3\u00a4.html"
+ },
+ {
+  "id": "attwithfnrawpctenca",
+  "header": "attachment; filename=\"foo-%41.html\"",
+  "note": "UA should offer to download the resource as \"foo-%41.html\". Displaying \"foo-A.html\" instead would indicate that the UA has attempted to percent-decode the parameter.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-%41.html"
+ },
+ {
+  "id": "attwithfnusingpct",
+  "header": "attachment; filename=\"50%.html\"",
+  "note": "UA should offer to download the resource as \"50%.html\". This tests how UAs that fails at attwithfnrawpctenca handle \"%\" characters that do not start a \"% hexdig hexdig\" sequence.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "50%.html"
+ },
+ {
+  "id": "attwithfnrawpctencaq",
+  "header": "attachment; filename=\"foo-%\\41.html\"",
+  "note": "UA should offer to download the resource as \"foo-%41.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-%41.html"
+ },
+ {
+  "id": "attwithnamepct",
+  "header": "attachment; name=\"foo-%41.html\"",
+  "note": "Should be treated as extension parameter, therefore almost any behavior is acceptable.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfilenamepctandiso",
+  "header": "attachment; filename=\"\u00e4-%41.html\"",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "\u00e4-%41.html"
+ },
+ {
+  "id": "attwithfnrawpctenclong",
+  "header": "attachment; filename=\"foo-%c3%a4-%e2%82%ac.html\"",
+  "note": "UA should offer to download the resource as \"foo-%c3%a4-%e2%82%ac.html\". Displaying \"foo-\u00e4-\u20ac.html\" instead would indicate that the UA has attempted to percent-decode the parameter (using UTF-8). Displaying something else would indicate that the UA tried to percent-decode, but used a different encoding.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-%c3%a4-%e2%82%ac.html"
+ },
+ {
+  "id": "attwithasciifilenamews1",
+  "header": "attachment; filename =\"foo.html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attwith2filenames",
+  "header": "attachment; filename=\"foo.html\"; filename=\"bar.html\"",
+  "note": "Invalid syntax: parameter 'filename' appears multiple times.",
+  "valid": false
+ },
+ {
+  "id": "attfnbrokentoken",
+  "header": "attachment; filename=foo[1](2).html",
+  "note": "This is invalid according to Section 19.5.1 of RFC 2616 and RFC 6266, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attfnbrokentokeniso",
+  "header": "attachment; filename=foo-\u00e4.html",
+  "note": "This is invalid, as the umlaut is not a valid token character, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attfnbrokentokenutf",
+  "header": "attachment; filename=foo-\u00c3\u00a4.html",
+  "note": "This is invalid, as the umlaut is not a valid token character, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdisposition",
+  "header": "filename=foo.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdisposition2",
+  "header": "x=y; filename=foo.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdisposition3",
+  "header": "\"foo; filename=bar;baz\"; filename=qux",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdisposition4",
+  "header": "filename=foo.html, filename=bar.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "emptydisposition",
+  "header": "; filename=foo.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "doublecolon",
+  "header": ": inline; attachment; filename=foo.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attandinline",
+  "header": "inline; attachment; filename=foo.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attandinline2",
+  "header": "attachment; inline; filename=foo.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attbrokenquotedfn",
+  "header": "attachment; filename=\"foo.html\".txt",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attbrokenquotedfn2",
+  "header": "attachment; filename=\"bar",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attbrokenquotedfn3",
+  "header": "attachment; filename=foo\"bar;baz\"qux",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmultinstances",
+  "header": "attachment; filename=foo.html, attachment; filename=bar.html",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdelim",
+  "header": "attachment; foo=foo filename=bar",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdelim2",
+  "header": "attachment; filename=bar foo=foo ",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attmissingdelim3",
+  "header": "attachment filename=bar",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attreversed",
+  "header": "filename=foo.html; attachment",
+  "note": "This is invalid, so UAs should ignore it.",
+  "valid": false
+ },
+ {
+  "id": "attconfusedparam",
+  "header": "attachment; xfilename=foo.html",
+  "note": "Should be treated as unnamed attachment.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attabspath",
+  "header": "attachment; filename=\"/foo.html\"",
+  "note": "Either ignore the filename altogether, or discard the path information.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "/foo.html"
+ },
+ {
+  "id": "attabspathwin",
+  "header": "attachment; filename=\"\\\\foo.html\"",
+  "note": "Either ignore the filename altogether, or discard the path information.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "\\foo.html"
+ },
+ {
+  "id": "attcdate",
+  "header": "attachment; creation-date=\"Wed, 12 Feb 1997 16:29:51 -0500\"",
+  "note": "UA should offer to download the resource. When doing so, the creation date should be set to 12 Feb 1997.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attmdate",
+  "header": "attachment; modification-date=\"Wed, 12 Feb 1997 16:29:51 -0500\"",
+  "note": "UA should offer to download the resource. When doing so, the modification date should be set to 12 Feb 1997.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "dispext",
+  "header": "foobar",
+  "note": "This should be equivalent to using \"attachment\".",
+  "valid": true,
+  "type": "foobar",
+  "filename": null
+ },
+ {
+  "id": "dispextbadfn",
+  "header": "attachment; example=\"filename=example.txt\"",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithisofn2231iso",
+  "header": "attachment; filename*=iso-8859-1''foo-%E4.html",
+  "note": "UA should offer to download the resource as \"foo-\u00e4.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attwithfn2231utf8",
+  "header": "attachment; filename*=UTF-8''foo-%c3%a4-%e2%82%ac.html",
+  "note": "UA should offer to download the resource as \"foo-\u00e4-\u20ac.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4-\u20ac.html"
+ },
+ {
+  "id": "attwithfn2231noc",
+  "header": "attachment; filename*=''foo-%c3%a4-%e2%82%ac.html",
+  "note": "Error: parseerror: ABNF does not match; unmatched sequence: ''foo-%c3%a4-%e2%82%ac.html",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231utf8comp",
+  "header": "attachment; filename*=UTF-8''foo-a%cc%88.html",
+  "note": "UA should offer to download the resource as \"foo-\u00e4.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-a\u0308.html"
+ },
+ {
+  "id": "attwithfn2231ws1",
+  "header": "attachment; filename *=UTF-8''foo-%c3%a4.html",
+  "note": "The parameter is invalid, thus should be ignored.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231ws2",
+  "header": "attachment; filename*= UTF-8''foo-%c3%a4.html",
+  "note": "UA should offer to download the resource as \"foo-\u00e4.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attwithfn2231ws3",
+  "header": "attachment; filename* =UTF-8''foo-%c3%a4.html",
+  "note": "UA should offer to download the resource as \"foo-\u00e4.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attwithfn2231quot",
+  "header": "attachment; filename*=\"UTF-8''foo-%c3%a4.html\"",
+  "note": "The parameter is invalid, thus should be ignored. Error: syntax: RFC 5987 only applies to \"token\" form.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231quot2",
+  "header": "attachment; filename*=\"foo%20bar.html\"",
+  "note": "The parameter is invalid, thus should be ignored. Error: syntax: RFC 5987 only applies to \"token\" form.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231singleqmissing",
+  "header": "attachment; filename*=UTF-8'foo-%c3%a4.html",
+  "note": "The parameter is invalid, thus should be ignored. Error: parseerror: ABNF does not match; unmatched sequence: UTF-8'foo-%c3%a4.html",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231nbadpct1",
+  "header": "attachment; filename*=UTF-8''foo%",
+  "note": "The parameter is invalid, thus should be ignored. Error: parseerror: ABNF does not match; unmatched sequence: %",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231nbadpct2",
+  "header": "attachment; filename*=UTF-8''f%oo.html",
+  "note": "The parameter is invalid, thus should be ignored. Error: parseerror: ABNF does not match; unmatched sequence: %oo.html",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attwithfn2231dpct",
+  "header": "attachment; filename*=UTF-8''A-%2541.html",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "A-%41.html"
+ },
+ {
+  "id": "attwithfn2231abspathdisguised",
+  "header": "attachment; filename*=UTF-8''%5cfoo.html",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "\\foo.html"
+ },
+ {
+  "id": "attfncont",
+  "header": "attachment; filename*0=\"foo.\"; filename*1=\"html\"",
+  "note": "UA should offer to download the resource as \"foo.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attfncontqs",
+  "header": "attachment; filename*0=\"foo\"; filename*1=\"\\b\\a\\r.html\"",
+  "note": "UA should offer to download the resource as \"foobar.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foobar.html"
+ },
+ {
+  "id": "attfncontenc",
+  "header": "attachment; filename*0*=UTF-8''foo-%c3%a4; filename*1=\".html\"",
+  "note": "UA should offer to download the resource as \"foo-\u00e4.html\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attfncontlz",
+  "header": "attachment; filename*0=\"foo\"; filename*01=\"bar\"",
+  "note": "UA should offer to download the resource as \"foo\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo"
+ },
+ {
+  "id": "attfncontnc",
+  "header": "attachment; filename*0=\"foo\"; filename*2=\"bar\"",
+  "note": "UA should offer to download the resource as \"foo\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo"
+ },
+ {
+  "id": "attfnconts1",
+  "header": "attachment; filename*1=\"foo.\"; filename*2=\"html\"",
+  "note": "UA should offer to download, not getting the filename from the header.",
+  "valid": true,
+  "type": "attachment",
+  "filename": null
+ },
+ {
+  "id": "attfncontord",
+  "header": "attachment; filename*1=\"bar\"; filename*0=\"foo\"",
+  "note": "UA should offer to download the resource as \"foobar\".",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foobar"
+ },
+ {
+  "id": "attfnboth",
+  "header": "attachment; filename=\"foo-ae.html\"; filename*=UTF-8''foo-%c3%a4.html",
+  "note": "Section 4.2 of RFC 5987 and Section 4.3 of RFC 6266 suggest that the RFC 2231/5987 encoded parameter (\"filename*\") should take precedence when understood.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attfnboth2",
+  "header": "attachment; filename*=UTF-8''foo-%c3%a4.html; filename=\"foo-ae.html\"",
+  "note": "Section 4.2 of RFC 5987 and Section 4.3 of RFC 6266 suggest that the RFC 2231/5987 encoded parameter (\"filename*\") should take precedence when understood.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo-\u00e4.html"
+ },
+ {
+  "id": "attfnboth3",
+  "header": "attachment; filename*0*=ISO-8859-15''euro-sign%3d%a4; filename*=ISO-8859-1''currency-sign%3d%a4",
+  "note": "A UA that supports could pick either, or ignore both because of the ambiguity.",
+  "valid": true,
+  "type": "attachment",
+  "filename": "currency-sign=\u00a4"
+ },
+ {
+  "id": "attnewandfn",
+  "header": "attachment; foobar=x; filename=\"foo.html\"",
+  "note": "\"foobar\" should be ignored, thus \"foo.html\" be used as filename (this tests whether the UA properly skips unknown parameters).",
+  "valid": true,
+  "type": "attachment",
+  "filename": "foo.html"
+ },
+ {
+  "id": "attrfc2047token",
+  "header": "attachment; filename==?ISO-8859-1?Q?foo-=E4.html?=",
+  "note": "",
+  "valid": false
+ },
+ {
+  "id": "attrfc2047quoted",
+  "header": "attachment; filename=\"=?ISO-8859-1?Q?foo-=E4.html?=\"",
+  "note": "",
+  "valid": true,
+  "type": "attachment",
+  "filename": "=?ISO-8859-1?Q?foo-=E4.html?="
+ }
+]

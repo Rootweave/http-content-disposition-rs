@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]   # not on a tag: release.yml runs these tests for it
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, Rust ${{ matrix.rust }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        # stable, and the minimum supported Rust version (keep it equal to rust-version in Cargo.toml)
+        rust: ["stable", "1.85"]
+        include:
+          # macOS once, with the stable toolchain: its hosted runners are the scarcest
+          - os: macos-latest
+            rust: "stable"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca  # branch stable, 2026-11
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: llvm-tools-preview
+      - name: Test
+        run: cargo test --all-features --locked
+      - name: Install cargo-llvm-cov
+        if: matrix.os == 'ubuntu-latest' && matrix.rust == 'stable'
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83  # v2.90.11
+        with:
+          tool: cargo-llvm-cov@0.9.2
+      - name: Coverage
+        if: matrix.os == 'ubuntu-latest' && matrix.rust == 'stable'
+        run: |
+          cargo llvm-cov --all-features --locked --json --summary-only --output-path coverage-full.json
+          python3 -c "import json; t = json.load(open('coverage-full.json'))['data'][0]['totals']['lines']; json.dump({'tool': 'cargo-llvm-cov', 'line_coverage_percent': round(t['percent'], 2)}, open('coverage.json', 'w'))"
+      - name: Upload coverage summary
+        if: matrix.os == 'ubuntu-latest' && matrix.rust == 'stable'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: coverage
+          path: coverage.json
+          if-no-files-found: error

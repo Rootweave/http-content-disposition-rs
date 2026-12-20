@@ -1,0 +1,22 @@
+[package]
+name = "http-content-disposition"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+resolver = "3"
+description = "Parse and build HTTP Content-Disposition headers (RFC 6266, RFC 8187), with safe file name extraction"
+license = "MIT"
+repository = "https://github.com/Rootweave/http-content-disposition-rs"
+documentation = "https://docs.rs/http-content-disposition"
+readme = "README.md"
+keywords = ["http", "content-disposition", "rfc6266", "filename", "header"]
+categories = ["web-programming::http-client", "web-programming::http-server", "parser-implementations", "encoding"]
+include = ["src/**/*.rs", "tests/**/*.rs", "tests/data/tc2231.json", "README.md", "CHANGELOG.md", "LICENSE", "Cargo.toml"]
+
+[lib]
+name = "http_content_disposition"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1.6"

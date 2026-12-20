@@ -1,0 +1,12 @@
+# Scores Content-Disposition parsers against tc2231. Not part of the published crate.
+# Run: cargo run --release -- ../../tests/data/tc2231.json
+[package]
+name = "compare-tc2231"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+http-content-disposition = { path = "../.." }
+content_disposition = "=0.4.0"
+serde_json = "1"

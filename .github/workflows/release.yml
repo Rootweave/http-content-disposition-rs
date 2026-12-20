@@ -1,0 +1,44 @@
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # The tests, identical to ci.yml.
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  # Keep this job unchanged: the release service verifies its files and attestations.
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca  # branch stable, 2026-11
+        with:
+          toolchain: stable
+      - name: Build the .crate file
+        run: |
+          cargo package --locked
+          mkdir -p dist
+          cp target/package/*.crate dist/
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-path: dist/*.crate
+      - name: Upload the distribution files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: release-dist
+          path: dist/*.crate
+          if-no-files-found: error
