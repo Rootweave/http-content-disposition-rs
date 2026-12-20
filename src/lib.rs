@@ -74,11 +74,13 @@
 
 mod build;
 mod charset;
+mod download;
 mod parse;
 mod sanitize;
 mod tables;
 
 pub use build::{BuildError, Builder, Fallback};
+pub use download::{download_filename, EXTENSIONS};
 pub use parse::{ContentDisposition, Mode, ParseError};
 pub use sanitize::{safe_filename, safe_filename_with, SanitizeOptions};
 

@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.2.0 - 2026-12-20
+
+- `download_filename()`: choose a safe file name for a download from the
+  Content-Disposition header, the URL path and the Content-Type, with a fixed
+  table of extensions (`EXTENSIONS`) that never includes executables or
+  scripts. Same behaviour as the Python package's `download_filename()`;
+  tested against it on random URLs.
+
 ## 0.1.0 - 2026-12-20
 
 First release.

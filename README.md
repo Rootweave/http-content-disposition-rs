@@ -6,6 +6,8 @@ plus safe file name extraction for code that saves downloads to disk.
 
 - Passes all 87 cases of [tc2231](http://test.greenbytes.de/tech/tc2231/),
   the reference test suite for this header ([comparison](#how-it-compares)).
+- `download_filename` picks the name a browser would: the header, else the
+  URL path, plus an extension from the Content-Type.
 - Never lets a server choose your path: `get_filename` strips directories,
   control and bidi characters, Windows device names and reserved characters.
 - A strict mode that follows the RFCs, and a documented lenient mode for the
@@ -51,6 +53,22 @@ assert_eq!(get_filename(br#"attachment; filename="../../.bashrc""#).as_deref(), 
 assert_eq!(get_filename(br#"attachment; filename="CON.txt""#).as_deref(), Some("_CON.txt"));
 ```
 
+Choose the name to save a download under, with the same fallbacks a browser
+uses when the header is missing or useless (the URL path, then a default),
+plus an extension from the Content-Type when the name has none:
+
+```rust
+use http_content_disposition::{download_filename, Mode};
+
+let name = download_filename(Some("https://example.com/files/Q3%20report.pdf?sig=abc"), None, None, "download", Mode::Strict);
+assert_eq!(name, "Q3 report.pdf");
+let name = download_filename(Some("https://example.com/export"), None, Some("application/pdf"), "download", Mode::Strict);
+assert_eq!(name, "export.pdf");
+```
+
+Extensions come from a fixed table of common types and never include
+executables or scripts, so a server cannot turn `report` into `report.exe`.
+
 Parse the whole header:
 
 ```rust
@@ -91,7 +109,7 @@ entirely. Measured on 2026-12-20.
 
 | Crate | Version | Valid: correct file name | Invalid: rejected |
 |---|---|---:|---:|
-| http-content-disposition | 0.1.0 | 60/60 | 27/27 |
+| http-content-disposition | 0.2.0 | 60/60 | 27/27 |
 | content_disposition | 0.4.0 | 48/60 | 7/27 |
 
 Among the valid headers that `content_disposition` 0.4.0 gets wrong:
