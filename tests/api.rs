@@ -420,6 +420,11 @@ fn build_rejects() {
         Builder::attachment().param("x*", "x"),
         Builder::attachment().param("filename", "x"),
         Builder::attachment().param("Filename*0", "x"),
+        Builder::new("form-data")
+            .param("name", "upload")
+            .param("name*0", "evil"),
+        Builder::new("form-data").param("a*b", "x"),
+        Builder::new("form-data").param("x", "a").param("X", "b"),
         Builder::attachment().param("x", "a\nb"),
     ];
     for builder in cases {

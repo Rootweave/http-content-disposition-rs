@@ -131,15 +131,23 @@ impl Builder {
                 parts.push(format!("filename*={}", ext_value(filename)));
             }
         }
+        let mut seen = std::collections::HashSet::new();
         for (name, value) in &self.params {
-            if !is_token(name) || name.ends_with('*') {
+            // A '*' anywhere would make the name an ext-value or RFC 2231
+            // continuation (name*0), which parses as a different parameter.
+            if !is_token(name) || name.contains('*') {
                 return Err(error(format!(
-                    "parameter name must be a token without a trailing '*', not {name:?}"
+                    "parameter name must be a token without '*', not {name:?}"
                 )));
             }
             let lower = name.to_ascii_lowercase();
-            if lower == "filename" || lower.starts_with("filename*") {
+            if lower == "filename" {
                 return Err(error("pass the file name to Builder::filename".to_owned()));
+            }
+            if !seen.insert(lower) {
+                return Err(error(format!(
+                    "parameter {name:?} appears more than once (names are case-insensitive)"
+                )));
             }
             check_value(name, value)?;
             if is_printable_ascii(value) {

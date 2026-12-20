@@ -129,7 +129,8 @@ fn default_must_be_safe() {
 #[test]
 fn extension_table() {
     let dangerous = [
-        ".exe", ".msi", ".bat", ".cmd", ".com", ".scr", ".js", ".jse", ".vbs", ".ps1", ".sh", ".jar", ".apk",
+        ".exe", ".msi", ".bat", ".cmd", ".com", ".scr", ".js", ".jse", ".vbs", ".ps1", ".sh", ".jar", ".apk", ".doc",
+        ".xls", ".ppt", ".docm", ".xlsm", ".pptm",
     ];
     assert!(
         EXTENSIONS.windows(2).all(|pair| pair[0].0 < pair[1].0),

@@ -2,23 +2,22 @@
 
 use crate::{safe_filename, ContentDisposition, Mode};
 
-/// Extensions for common media types, sorted by media type. Types whose files
-/// run code when opened (executables, scripts, installers) are left out on
-/// purpose. The same table as the Python package.
+/// Extensions for common media types, sorted by media type. Types the
+/// operating system runs as programs (executables, scripts, installers) and
+/// the legacy Office formats that carry macros (.doc, .xls, .ppt) are left out
+/// on purpose; .html and .svg are included, as browsers name downloads the
+/// same way. The same table as the Python package.
 pub static EXTENSIONS: &[(&str, &str)] = &[
     ("application/epub+zip", ".epub"),
     ("application/geo+json", ".geojson"),
     ("application/gzip", ".gz"),
     ("application/json", ".json"),
     ("application/ld+json", ".jsonld"),
-    ("application/msword", ".doc"),
     ("application/pdf", ".pdf"),
     ("application/rtf", ".rtf"),
     ("application/sql", ".sql"),
     ("application/toml", ".toml"),
     ("application/vnd.apache.parquet", ".parquet"),
-    ("application/vnd.ms-excel", ".xls"),
-    ("application/vnd.ms-powerpoint", ".ppt"),
     ("application/vnd.oasis.opendocument.presentation", ".odp"),
     ("application/vnd.oasis.opendocument.spreadsheet", ".ods"),
     ("application/vnd.oasis.opendocument.text", ".odt"),
@@ -103,7 +102,8 @@ const NO_PATH_SCHEMES: &[&str] = &["data", "blob", "javascript", "about", "mailt
 /// The first candidate that [`safe_filename`] leaves non-empty wins and is
 /// returned sanitized. If it has no extension and `content_type` is one of
 /// the common types in [`EXTENSIONS`], that extension is appended.
-/// Extensions for executables and scripts are never added.
+/// Extensions for executables, scripts and macro-capable legacy Office
+/// formats are never added.
 ///
 /// ```
 /// use http_content_disposition::{download_filename, Mode};

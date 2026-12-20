@@ -67,7 +67,8 @@ assert_eq!(name, "export.pdf");
 ```
 
 Extensions come from a fixed table of common types and never include
-executables or scripts, so a server cannot turn `report` into `report.exe`.
+executables, scripts or macro-capable legacy Office formats, so a server
+cannot turn `report` into `report.exe`.
 
 Parse the whole header:
 
@@ -109,7 +110,7 @@ entirely. Measured on 2026-12-20.
 
 | Crate | Version | Valid: correct file name | Invalid: rejected |
 |---|---|---:|---:|
-| http-content-disposition | 0.2.0 | 60/60 | 27/27 |
+| http-content-disposition | 0.2.1 | 60/60 | 27/27 |
 | content_disposition | 0.4.0 | 48/60 | 7/27 |
 
 Among the valid headers that `content_disposition` 0.4.0 gets wrong:

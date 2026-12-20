@@ -3,6 +3,18 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.2.1 - 2026-12-20
+
+Fixes from an independent review:
+
+- `Builder` accepted parameter names containing `*` (such as `name*0`),
+  which parse back as continuations that override another parameter, and
+  names differing only in case, which strict parsing rejects. Both are now
+  errors.
+- `download_filename()` no longer appends `.doc`, `.xls` or `.ppt` (formats
+  that carry macros); the documentation now says precisely which types are
+  left out.
+
 ## 0.2.0 - 2026-12-20
 
 - `download_filename()`: choose a safe file name for a download from the
