@@ -4,6 +4,9 @@ on:
   push:
     branches: ["**"]   # not on a tag: release.yml runs these tests for it
   pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly, with macOS
+  workflow_dispatch:
   workflow_call:
     inputs:
       macos:
@@ -24,10 +27,9 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         # stable, and the minimum supported Rust version (keep it equal to rust-version in Cargo.toml)
         rust: ["stable", "1.85"]
-        # macOS once, with the stable toolchain: its hosted runners are the scarcest. release.yml
-        # skips it, because a macOS runner is sometimes not acquired for hours; CI on every push
-        # still runs it. (On push and pull_request, inputs.macos is empty, so macOS is included.)
-        include: ${{ fromJSON(inputs.macos == 'no' && '[]' || '[{"os":"macos-latest","rust":"stable"}]') }}
+        # macOS once, on the weekly schedule and on manual runs only: GitHub's hosted macOS runners are
+        # often not acquired (capacity constraints), which cancelled the job and failed every push.
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && inputs.macos != 'no' && '[{"os":"macos-latest","rust":"stable"}]' || '[]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
