@@ -8,9 +8,11 @@ permissions:
   contents: read
 
 jobs:
-  # The tests, identical to ci.yml.
+  # The tests of ci.yml, without the macOS job (see ci.yml).
   test:
     uses: ./.github/workflows/ci.yml
+    with:
+      macos: "no"
 
   # Keep this job unchanged: the release service verifies its files and attestations.
   build:
